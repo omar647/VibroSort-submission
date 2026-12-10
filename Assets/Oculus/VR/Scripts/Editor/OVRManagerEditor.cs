@@ -32,7 +32,7 @@ public class OVRManagerEditor : Editor
 
 		bool modified = false;
 
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN || UNITY_ANDROID
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_ANDROID
 		OVRManager manager = (OVRManager)target;
 
 		EditorGUILayout.Space();
@@ -143,7 +143,7 @@ public class OVRManagerEditor : Editor
 		}
 #endif
 
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN || UNITY_ANDROID
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_ANDROID
 		// Insight Passthrough section
 #if UNITY_ANDROID
 		bool passthroughCapabilityEnabled = projectConfig.insightPassthroughEnabled;

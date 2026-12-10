@@ -545,7 +545,7 @@ public class OVRManager : MonoBehaviour, OVRMixedRealityCaptureConfiguration
 	/// </summary>
 	public int profilerTcpPort = OVRSystemPerfMetrics.TcpListeningPort;
 
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN || UNITY_ANDROID
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_ANDROID
 	/// <summary>
 	/// If true, the MixedRealityCapture properties will be displayed
 	/// </summary>
@@ -1441,7 +1441,7 @@ public class OVRManager : MonoBehaviour, OVRMixedRealityCaptureConfiguration
 		get { return OVRPlugin.nativeSDKVersion; }
 	}
 
-#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN || UNITY_ANDROID
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_ANDROID
 	private static bool MixedRealityEnabledFromCmd()
 	{
 		var args = System.Environment.GetCommandLineArgs();

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -566,10 +566,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debugText: {fileID: 1570167629}
-  leftHapticLoop: 1
-  leftHapticStartTime: 0
-  rightHapticLoop: 1
-  rightHapticStartTime: 0
 --- !u!4 &241988809
 Transform:
   m_ObjectHideFlags: 0
@@ -3167,6 +3163,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hM: {fileID: 241988808}
   controller: 2
+  touchRadius: 0.15
+  grabRadius: 0.25
+  sonarRadius: 0.6
+  binHoverHeight: 0.35
+  binHoverMargin: 0.06
+  landWatchSec: 2.5
+  gripOn: 0.55
+  gripOff: 0.35
+  maxThrowSpeed: 1.5
 --- !u!114 &1087449346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4309,7 +4314,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 32
   objGen: {fileID: 1791787963}
-  debugWithoutLightsout: 1
+  debugWithoutLightsout: 0
+  restartHoldSec: 2
   startPanel: {fileID: 2193110244841005536}
 --- !u!1 &1791787961
 GameObject:
@@ -4377,6 +4383,8 @@ MonoBehaviour:
   - {fileID: 9056638686775274183, guid: eb2961e0adaa0274dbe2ddb2d27f6a4e, type: 3}
   - {fileID: 5524369714532802759, guid: 0be4b0dbc49672b43b94e8f7786a9d40, type: 3}
   - {fileID: 1093501357771872644, guid: 6056ab9ea734d854793c0401e72e8b25, type: 3}
+  fallenBelowY: 0.45
+  restSecBeforeReturn: 1
 --- !u!65 &1791787964
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4978,6 +4986,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hM: {fileID: 241988808}
   controller: 1
+  touchRadius: 0.15
+  grabRadius: 0.25
+  sonarRadius: 0.6
+  binHoverHeight: 0.35
+  binHoverMargin: 0.06
+  landWatchSec: 2.5
+  gripOn: 0.55
+  gripOff: 0.35
+  maxThrowSpeed: 1.5
 --- !u!114 &2116375282
 MonoBehaviour:
   m_ObjectHideFlags: 0

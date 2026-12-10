@@ -26,12 +26,17 @@ public class ObjectGenerator : MonoBehaviour
     public GameObject[] objectPrefabs;
 
     private Collider spawnCollider;
+    private readonly List<Rigidbody> spawned = new List<Rigidbody>();
+    public float fallenBelowY = 0.45f;
+    public float restSecBeforeReturn = 1f;
+    private readonly Dictionary<Rigidbody, float> restingSince = new Dictionary<Rigidbody, float>();
 
 
     // Start is called before the first frame update
     void Start()
     {
         spawnCollider = this.GetComponent<Collider>();
+        AssignBins();
     }
 
     public void AssignBins() {
@@ -54,6 +59,7 @@ public class ObjectGenerator : MonoBehaviour
                 Quaternion randomStartRot = Quaternion.Euler(Random.Range(0.0f, 360.0f), Random.Range(0.0f, 360.0f), Random.Range(0.0f, 360.0f));
                 Vector3 randomStartPos = RandomPointInBounds(spawnCollider.bounds);
                 GameObject currObj = Instantiate(objectPrefabs[(int)oCat], randomStartPos, randomStartRot);
+                spawned.Add(currObj.GetComponent<Rigidbody>());
             }
         }
         while (leftToSpawn > 0) {
@@ -61,13 +67,35 @@ public class ObjectGenerator : MonoBehaviour
             Quaternion randomStartRot = Quaternion.Euler(Random.Range(0.0f, 360.0f), Random.Range(0.0f, 360.0f), Random.Range(0.0f, 360.0f));
             Vector3 randomStartPos = RandomPointInBounds(spawnCollider.bounds);
             GameObject currObj = Instantiate(objectPrefabs[Random.Range(0,4)], randomStartPos, randomStartRot);
+            spawned.Add(currObj.GetComponent<Rigidbody>());
         }
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        foreach (Rigidbody rb in spawned)
+        {
+            if (rb == null || rb.isKinematic || rb.position.y > fallenBelowY || InABin(rb) || rb.velocity.sqrMagnitude > 0.01f)
+            {
+                restingSince.Remove(rb);
+                continue;
+            }
+            if (!restingSince.TryGetValue(rb, out float since)) { restingSince[rb] = Time.time; continue; }
+            if (Time.time - since < restSecBeforeReturn) continue;
+            restingSince.Remove(rb);
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.position = RandomPointInBounds(spawnCollider.bounds);
+        }
+    }
+
+    bool InABin(Rigidbody rb)
+    {
+        Bounds ob = rb.GetComponent<Collider>().bounds;
+        foreach (GameObject bin in bins)
+            if (bin.transform.GetChild(0).GetComponent<Collider>().bounds.Intersects(ob)) return true;
+        return false;
     }
 
     public static Vector3 RandomPointInBounds(Bounds bounds) {

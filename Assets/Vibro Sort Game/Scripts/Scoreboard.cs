@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 using System;
 
 public class Scoreboard : MonoBehaviour
@@ -27,6 +28,9 @@ public class Scoreboard : MonoBehaviour
     public ObjectGenerator objGen;
 
     public bool debugWithoutLightsout = false;
+    public float restartHoldSec = 2f;
+    private float restartHeld;
+    private float allPlacedSince = -1f;
 
     public GameObject startPanel;
 
@@ -40,14 +44,23 @@ public class Scoreboard : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        restartHeld = OVRInput.Get(OVRInput.Button.Two, OVRInput.Controller.Touch) ? restartHeld + Time.deltaTime : 0f;
+        if (restartHeld >= restartHoldSec) {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return;
+        }
+
         if (playingGame) {
             textForScore.text = numObjectsLeft.ToString() + "/" + numObjectsToSort.ToString() + " objects left on table";
             float currTime = Time.time - timeStart;
             textForTime.text = "Time: " + currTime.ToString("0") + " seconds.";
         }
 
-        if (correctScore == numObjectsToSort) {
-            EndGame();
+        if (playingGame) {
+            allPlacedSince = numObjectsLeft > 0 ? -1f : allPlacedSince < 0f ? Time.time : allPlacedSince;
+            if (allPlacedSince >= 0f && Time.time - allPlacedSince >= 1f) {
+                EndGame();
+            }
         }
     }
 
@@ -79,9 +92,10 @@ public class Scoreboard : MonoBehaviour
             }
         }
 
-        startPanel.SetActive(true);
-
         playingGame = false;
+        float finalTime = allPlacedSince >= 0f ? allPlacedSince - timeStart : Time.time - timeStart;
+        textForTime.text = "Final time: " + finalTime.ToString("0.0") + " seconds.";
+        textForScore.text = "Score: " + correctScore + "/" + numObjectsToSort + " in the right bin. Hold B/Y to restart.";
     }
 
     public void SetNumObjectsToSort (int n) {
